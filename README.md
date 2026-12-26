@@ -25,12 +25,12 @@ Requires **Node.js 20+** (this package is ESM-only; see [Import](#import)).
 
 From the npm registry (once published):
 ```bash
-npm install @poucode/baileys
+npm install @hammexile/baileys
 ```
 
 Directly from GitHub:
 ```bash
-npm install github:pou-code/Baileys
+npm install github:hammexile/Baileys
 ```
 
 Or add it to your `package.json` manually:
