@@ -30,7 +30,7 @@ npm install @hammexile/baileys
 
 Directly from GitHub:
 ```bash
-npm install github:hammexile/Baileys
+npm install github:murphyhamm/hammexile
 ```
 
 Or add it to your `package.json` manually:
@@ -45,7 +45,7 @@ Already have a bot built on the original `@whiskeysockets/baileys` and don't wan
 name points to this fork:
 ```json
 "dependencies": {
-  "@whiskeysockets/baileys": "npm:hammexile/baileys"
+  "@whiskeysockets/baileys": "npm:murphyhamm/hammexile"
 }
 ```
 With this alias, keep using `require('@whiskeysockets/baileys')` in your code as-is — npm will
@@ -81,7 +81,7 @@ const {
 const {
   default: makeWASocket,
   Browsers
-} = require('@poucode/baileys');
+} = require('@murphyhamm/hammexile');
 
 const client = makeWASocket({
   browser: Browsers.hammexile('Chrome')
