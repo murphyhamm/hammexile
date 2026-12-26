@@ -12,7 +12,7 @@
 [![GitHub](https://img.shields.io/badge/source-GitHub-black.svg)](https://github.com/pou-code/Baileys)
 [![Node](https://img.shields.io/badge/node-%3E%3D20-brightgreen.svg)](package.json)
 
-A WebSockets library for interacting with WhatsApp Web, maintained under the **PouCode** brand.
+A WebSockets library for interacting with WhatsApp Web, maintained under the **hammexile** brand.
 This project is a fork built on top of [Baileys](https://github.com/WhiskeySockets/Baileys) by WhiskeySockets.
 
 </div>
@@ -45,7 +45,7 @@ Already have a bot built on the original `@whiskeysockets/baileys` and don't wan
 name points to this fork:
 ```json
 "dependencies": {
-  "@whiskeysockets/baileys": "npm:poucode/baileys"
+  "@whiskeysockets/baileys": "npm:hammexile/baileys"
 }
 ```
 With this alias, keep using `require('@whiskeysockets/baileys')` in your code as-is — npm will
@@ -53,14 +53,14 @@ resolve it to this fork under the hood.
 
 You can also pin to a specific branch or commit:
 ```bash
-npm install github:pou-code/Baileys#main
+npm install github:hammexile/Baileys#main
 ```
 
 ## Import
 
 ESM (works on every supported Node.js version):
 ```javascript
-import makeWASocket, { Browsers, DisconnectReason } from '@poucode/baileys';
+import makeWASocket, { Browsers, DisconnectReason } from '@hammexile/baileys';
 ```
 
 CommonJS: the package is ESM-only, so `require()` only works on Node.js 22.12+ or 20.19+
@@ -69,7 +69,7 @@ CommonJS: the package is ESM-only, so `require()` only works on Node.js 22.12+ o
 const {
   default: makeWASocket,
   // other exports
-} = require('@poucode/baileys');
+} = require('@hammexile/baileys');
 ```
 
 ---
@@ -84,7 +84,7 @@ const {
 } = require('@poucode/baileys');
 
 const client = makeWASocket({
-  browser: Browsers.poucode('Chrome')
+  browser: Browsers.hammexile('Chrome')
 });
 
 // `printQRInTerminal` is deprecated: the QR string now arrives via connection.update.
@@ -101,14 +101,14 @@ const {
   default: makeWASocket,
   fetchLatestWaWebVersion,
   Browsers
-} = require('@poucode/baileys');
+} = reBrowsers.hammexile/baileys');
 
 async function start() {
   // fetchLatestWaWebVersion() resolves to { version, isLatest, error? }
   const { version } = await fetchLatestWaWebVersion();
 
   const client = makeWASocket({
-    browser: Browsers.poucode('Chrome'),
+    browser: Browsers.hammexile('Chrome'),
     printQRInTerminal: false,
     version,
     aiLabel: false // set true to show an AI label on messages sent by the bot
@@ -129,7 +129,7 @@ start();
 const {
   default: makeWASocket,
   makeInMemoryStore
-} = require('@poucode/baileys');
+} = require('@hammexile/baileys');
 const pino = require('pino');
 
 const store = makeInMemoryStore({
@@ -163,21 +163,21 @@ logged into the same account). It does not affect delivery to the recipient.
 ```javascript
 // Sent to the recipient, but NOT synced to your other devices
 await client.relayMessage(m.chat, {
-  conversation: "Hello from PouCode"
+  conversation: "Hello from hamm"
 }, {
   noSelfSync: true
 });
 
 // Sent to the recipient AND synced to your other devices (default behavior)
 await client.relayMessage(m.chat, {
-  conversation: "Hello from PouCode"
+  conversation: "Hello from hamm"
 }, {
   noSelfSync: false
 });
 
 // Also works through sendMessage
 await client.sendMessage(m.chat, {
-  text: "Hello from PouCode"
+  text: "Hello from hamm"
 }, {
   noSelfSync: true
 });
@@ -186,7 +186,7 @@ await client.sendMessage(m.chat, {
 ## Send an orderMessage
 ```javascript
 const fs = require('fs');
-const thumbnail = fs.readFileSync('./pouthumb.jpg');
+const thumbnail = fs.readFileSync('./hammthumb.jpg');
 
 await client.sendMessage(m.chat, {
   thumbnail,
